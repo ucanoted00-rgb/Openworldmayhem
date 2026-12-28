@@ -13698,9 +13698,9 @@ function fxeLaser(t,mx,my,mz,dx,dy,dz,L,hit,pal,w,dt,wall){
   for(let k=0;k<2;k++){const a=s*1.15-T*36+k*Math.PI,r=.34*w,c=Math.cos(a)*r,sn=Math.sin(a)*r;
    rbxAdd('glow',pal.ring,mx+dx*s+A[0]*c+A[3]*sn,my+dy*s+A[1]*c+A[4]*sn,mz+dz*s+A[2]*c+A[5]*sn,dx*5,dy*5,dz*5,.12,.22,{peak:.2})}}
  // boca: estrela pulsando
- const F=t.fxs||(t.fxs={a:0,b:0,c:0});F.a-=dt;
+ const F=t.fxs||(t.fxs={a:0,b:0,c:0,d:0});F.a-=dt;
  if(F.a<=0){F.a=.05;rbxAdd('star',pal.core,mx,my,mz,0,0,0,.09,(2.2+Math.random()*1.3)*w,{spin:R4()*8,peak:.3});rbxAdd('glow',pal.ring,mx,my,mz,0,0,0,.1,3.6*w,{peak:.3,op:.5})}
- // impacto
+ // impacto: explosões de energia no ponto exato onde o feixe termina.
  if(hit){
   const ex=mx+dx*L,ey=my+dy*L,ez=mz+dz*L;
   for(let i=0;i<2;i++)rbxAdd('glow',i?pal.st[1]:0xffffff,ex,ey,ez,-dx*3+R4()*7,Math.random()*7+1,-dz*3+R4()*7,.3+Math.random()*.3,.16,{g:13,drag:.8,str:.3,floor:1,peak:.08});
@@ -13708,6 +13708,8 @@ function fxeLaser(t,mx,my,mz,dx,dy,dz,L,hit,pal,w,dt,wall){
   F.b-=dt;
   if(F.b<=0){F.b=.11;rbxAdd('ring',pal.ring,ex,ey,ez,0,0,0,.26,2.8,{ring:1,op:.85});rbxAdd('star',pal.core,ex,ey,ez,0,0,0,.12,2.4,{spin:R4()*8,peak:.3});
    rbxAdd('smoke',0x3a3430,ex,ey,ez,R4()*.6,.8+Math.random(),R4()*.6,.8,1.5,{norm:1,grow:1,pop:1,drag:1.6,op:.5})}
+  F.d-=dt;
+  if(F.d<=0){F.d=.32;fxeBoom({x:ex,y:ey,z:ez},pal,.48,false)}
   F.c-=dt;
   if(wall&&F.c<=0){F.c=.28;const gy=rbxGround(ex,ey,ez);if(ey-gy<1.5)rbxDecal(ex,gy,ez,1.4+Math.random(),0x080706,9,.55,.1,'scorch')}
  }
