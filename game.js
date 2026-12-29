@@ -997,8 +997,7 @@ function terrColor(wx,wz,h,ny,o,i){
    4) CULLING de INIMIGOS/peixes/tanques: esconde o que está fora do frustum (só além de 62 m, para não perder sombras) e, sem fog:false, além da névoa.
       Esconde só ANTES do render e devolve logo depois: a lógica do jogo nunca vê o flag alterado.
    5) LOBBY e CAMERA BASE: culling por tamanho aparente (peça pequena e distante some) — antes só havia o frustum por peça. */
-if(S.lod==null||isNaN(S.lod))S.lod=1;
-if(S.cull==null||isNaN(S.cull))S.cull=1;
+if(S.lod==null||isNaN(S.lod))S.lod=1;if(S.cull==null||isNaN(S.cull))S.cull=1;
 if(DEF){if(DEF.lod==null)DEF.lod=1;if(DEF.cull==null)DEF.cull=1}
 let lodAdapt=1,lodCX=0,lodCZ=0;   // lodAdapt: .6–1.2 (auto-ajuste) · lodCX/CZ: chunk de referência (o do jogador; no menu, o de stream())
 function lodScale(){const m=S.lod|0;if(m<=0)return 0;return(m>=2?.72:1)*(HQ()?1.3:1)*(OWM.touch?.85:1)*lodAdapt}
@@ -1997,8 +1996,7 @@ function owmPanelize(s){
  const p=document.createElement('div'),head=document.createElement('div'),body=document.createElement('div');
  p.className='owm-panel';head.className='owm-ph';body.className='owm-pb';
  const h=s.querySelector(':scope>h2');if(h)head.appendChild(h);
- while(s.firstChild)body.appendChild(s.firstChild);
- p.appendChild(head);p.appendChild(body);s.appendChild(p);
+ while(s.firstChild)body.appendChild(s.firstChild); p.appendChild(head);p.appendChild(body);s.appendChild(p);
  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&n.parentNode===s&&n!==p)body.appendChild(n)}).observe(s,{childList:true});
 }
 const MODE_INFO={'Baseplate':['🧱','Arena plana de testes: crie inimigos e aliados, e jogue o Wave Defense.'],'Jogo principal':['🌍','Mundo infinito de blocos: explore, construa, fabrique e sobreviva.'],'Lobby':['🏠','Sala Camera Base Ep 76: ponto de encontro para modos e minigames.']};
@@ -2997,8 +2995,7 @@ function opaBase(o,dt,spd,run){
 function opaStudio(o,dt,cat,prog){
  const AS=OWM.animstudio;if(!AS||!AS.any||!AS.any()||!AS.clip)return;
  const S=o.SO||(o.SO={cat:null,cur:null,old:null}),clip=AS.clip(cat);
- if(cat!==S.cat||(S.cur&&!clip)){if(S.cur&&S.cur.w>.02)S.old=S.cur;S.cur=clip?{clip,t:0,w:0}:null;S.cat=cat}
- else if(clip&&!S.cur)S.cur={clip,t:0,w:0};
+ if(cat!==S.cat||(S.cur&&!clip)){if(S.cur&&S.cur.w>.02)S.old=S.cur;S.cur=clip?{clip,t:0,w:0}:null;S.cat=cat} else if(clip&&!S.cur)S.cur={clip,t:0,w:0};
  const L=S.cur;
  if(L){const c=L.clip=clip||L.clip,tot=AS.total?AS.total(c):c.dur;
   if(prog!=null)L.t=optClamp(prog,0,1)*tot;else{L.t+=dt*c.speed;if(c.loop)L.t%=tot;else L.t=Math.min(L.t,tot)}
@@ -3997,8 +3994,7 @@ function sgHome(t,i,bx,bz,psi){   // t.hc = quanto o centro do passo se aproxima
  const L=STR.tpl.leg[i],c=Math.cos(psi),s=Math.sin(psi),k=t.hc||0,lx=L.hx-k*(L.hx-L.hip[0]),lz=L.hz-k*(L.hz-L.hip[2]);
  return[bx+c*lx+s*lz,bz-s*lx+c*lz];
 }
-/* altura do chão sob um pé (com plano de segurança: se não achar chão plausível, usa o do corpo) */
-function sgGround(t,x,z){const g=cambGround(x,z,t.gy+.5);return(g>CAMB_VOID+1&&Math.abs(g-t.gy)<1.2)?g:t.gy}
+/* altura do chão sob um pé (com plano de segurança: se não achar chão plausível, usa o do corpo) */function sgGround(t,x,z){const g=cambGround(x,z,t.gy+.5);return(g>CAMB_VOID+1&&Math.abs(g-t.gy)<1.2)?g:t.gy}
 function sgInit(t){
  const z3=()=>[0,0,0];
  t.fx=z3();t.fz=z3();t.fy=z3();t.fg=[t.gy,t.gy,t.gy];t.sw=[-1,-1,-1];t.sx=z3();t.sz=z3();t.ex=z3();t.ez=z3();t.ls=[1,1,1];t.jx=z3();t.jy=z3();t.jz=z3();
@@ -4997,8 +4993,7 @@ const GUN={PRICE:260,MAG:30,RESERVE_START:60,DMG:18,KNOCK:6.5,CD:.085,HOLD_DELAY
   kickGun:.075,kickUp:.035,kickDecay:15,   // coice: arma pra trás (m), tronco (rad) e quão rápido volta
   punch:.016},         // 'view punch' da câmera por tiro (rad)
  BOLT_SPD:120,        // velocidade visual do projétil (m/s) — o dano continua instantâneo (hitscan)
- FLIP:true,           // o cano do modelo do arquivo aponta para -X (coronha em +X): true = gira 180° pra o cano ficar em +X. Se trocar o modelo e o cano sair pra trás, inverta.
- GRIP_F:[.664,.205],  // empunhadura (cabo de pistola) como fração da caixa do modelo: [distância a partir da ponta do cano (0..1 do comprimento), altura a partir da base (0..1)]
+ FLIP:true,           // o cano do modelo do arquivo aponta para -X (coronha em +X): true = gira 180° pra o cano ficar em +X. Se trocar o modelo e o cano sair pra trás, inverta. GRIP_F:[.664,.205],  // empunhadura (cabo de pistola) como fração da caixa do modelo: [distância a partir da ponta do cano (0..1 do comprimento), altura a partir da base (0..1)]
  MUZ_F:.48,           // altura do cano (fração a partir da base) — ponta do cano = extremo do comprimento
  BACK_Z:.15,BACK_Y:1.15,BACK_TILT:1.1,   // nas costas SEM jetpack: distância do tronco (m), altura (m do chão), inclinação (rad)
  PACK_DROP:.12,PACK_GAP:-.008};   // PACK_GAP: folga entre a arma e a mochila (negativo = encosta/afunda um pouco)      // nas costas COM jetpack: quanto abaixo do topo da mochila (m)
@@ -5997,8 +5992,7 @@ function astroMake(x,y,z,hp){   // (x,y,z) = CENTRO do corpo
  g.position.set(x,y,z);scene.add(g);
  return{astro:1,g,pv,root,mats,fm:mats.filter(m=>m.emissive&&m.emissive.getHex()===0),core:mats.find(m=>m.name==='Material_2'),mzB,mz4,B,bg,fi,x,z,cy:y,by:y-STR_CY,gy:y,hp,mhp:hp,
   vx:0,vy:0,vz:0,yaw:Math.atan2(P.p.x-x,P.p.z-z),pit:0,rol:0,ye:0,
-  tp:null,sT:-1,hl:-1,lh:[0,0,0],lt:[0,0,0],lb:[],prox:[],dead:0,rm:0,flash:0,dm:1,sn:null,age:0,
-  st:'fly',cd:1.2+Math.random()*1.5,lcd:3+Math.random()*3,ct:0,ft:0,acc:0,burst:0,bt:0,pat:0,si:0,sc:0,bd:new THREE.Vector3(0,0,1),len:0,rl:0,rayR:null,
+  tp:null,sT:-1,hl:-1,lh:[0,0,0],lt:[0,0,0],lb:[],prox:[],dead:0,rm:0,flash:0,dm:1,sn:null,age:0,  st:'fly',cd:1.2+Math.random()*1.5,lcd:3+Math.random()*3,ct:0,ft:0,acc:0,burst:0,bt:0,pat:0,si:0,sc:0,bd:new THREE.Vector3(0,0,1),len:0,rl:0,rayR:null,
   od:Math.random()<.5?1:-1,os:.9+Math.random()*.2,oa:Math.random()*6.283,tr:rnd2(ASTRO.ORB),th:rnd2(ASTRO.H),hb:0,blk:0,ph:Math.random()*6.283,los:true,nl:0,scan:Math.random()*.3,
   tgA:null,tgT:0,am:null,pT:0,skCd:99,sk:0,err:0};
 }
@@ -6997,8 +6991,7 @@ function tkS2Update(dt){
   const pul=1+Math.sin(ATNK.t*70)*.14;b.h1.scale.set(2.4*pul,2.4*pul,1);b.h2.scale.set(1.1*pul,1.1*pul,1);
   b.tr-=dt;if(b.tr<=0){b.tr=.03;
    {const v=Math.hypot(b.vx,b.vy,b.vz)||1;fxTrail(b.x,b.y,b.z,b.vx/v,b.vy/v,b.vz/v,0x4aa8ff,1.1)}
-   rbxAdd('glow',0x3d9bff,b.x+R4()*.15,b.y+R4()*.15,b.z+R4()*.15,R4()*.6,R4()*.6,R4()*.6,.3,.9,{drag:3});
-   if(Math.random()<.7)tkBolt(b.x,b.y,b.z,b.x+R4()*1.8,b.y+R4()*1.8,b.z+R4()*1.8,.07,.35);   // raios crepitando em volta do tiro
+   rbxAdd('glow',0x3d9bff,b.x+R4()*.15,b.y+R4()*.15,b.z+R4()*.15,R4()*.6,R4()*.6,R4()*.6,.3,.9,{drag:3});   if(Math.random()<.7)tkBolt(b.x,b.y,b.z,b.x+R4()*1.8,b.y+R4()*1.8,b.z+R4()*1.8,.07,.35);   // raios crepitando em volta do tiro
   }
  }
 }
@@ -7997,8 +7990,7 @@ function ivMove(a,b){
  IV.sel={k:'s',i:b.i};if(b.i<IV_HOT)IV.hot=b.i;
 }
 function ivQuick(i){   // atalho ⇄ mochila
- const it=inv.s[i];if(!it)return;const from=i<IV_HOT?[IV_HOT,INV_N]:[0,IV_HOT];
- let to=-1;for(let j=from[0];j<from[1]&&to<0;j++)if(inv.s[j]&&inv.s[j].t===it.t&&inv.s[j].n<maxStack(it.t))to=j;
+ const it=inv.s[i];if(!it)return;const from=i<IV_HOT?[IV_HOT,INV_N]:[0,IV_HOT]; let to=-1;for(let j=from[0];j<from[1]&&to<0;j++)if(inv.s[j]&&inv.s[j].t===it.t&&inv.s[j].n<maxStack(it.t))to=j;
  for(let j=from[0];j<from[1]&&to<0;j++)if(!inv.s[j])to=j;
  if(to<0){toast(i<IV_HOT?'Mochila cheia':'Atalho cheio');return}
  ivMove({k:'s',i},{k:'s',i:to});invRender();
@@ -8997,8 +8989,7 @@ const cinSgn=i=>i%2?-1:1;
 function cinMeshes(){
  if(CIN.meshes)return CIN.meshes;const L=[];
  if(CB.group)CB.group.traverse(o=>{if(o.isMesh&&o.geometry){const mn=String(o.material&&o.material.name||'').toUpperCase();if(mn.indexOf('SKYBOX')>=0||mn.indexOf('DOOR')>=0)return;L.push(o)}});
- return CIN.meshes=L;
-}
+ return CIN.meshes=L;}
 function cinRay(from,dir,maxD){
  const rc=CIN.rc||(CIN.rc=new THREE.Raycaster());rc.set(from,dir);rc.near=.01;rc.far=maxD;
  const h=rc.intersectObjects(cinMeshes(),false);return h.length?h[0].distance:maxD;
@@ -9997,8 +9988,7 @@ function kidUpdate(s,dt){
  }else{
   const a=kd.atk;kd.t+=dt;s.st='attack';
   if(a==='arms'){
-   const t1=K.ARM_TELE,t2=t1+K.ARM_N*K.ARM_GAP,t3=t2+K.ARM_REC;
-   ov.aimT=1;kidAim(s,T,tx,ty,tz);
+   const t1=K.ARM_TELE,t2=t1+K.ARM_N*K.ARM_GAP,t3=t2+K.ARM_REC;   ov.aimT=1;kidAim(s,T,tx,ty,tz);
    if(kd.t<t3)scFace(s,dx,dz,K.TURN*1.2,dt);
    if(kd.t<t1){s.ph='tele';s.tel=Math.min(.6,kd.t/t1*.6)}
    else if(kd.t<t2){
@@ -10243,7 +10233,13 @@ function vLob(s,x,y,z,tx,tz,T,o){const g=14,ty=groundH(tx,tz);vShot(s,Object.ass
 function vDust(x,y,z,col,n,r,size,life,up){for(let i=0;i<n;i++){const a=Math.random()*6.283,q=Math.random();rbxAdd('smoke',col,x+Math.cos(a)*r*q,y+vR(0,.3),z+Math.sin(a)*r*q,Math.cos(a)*vR(.5,2.5),(up||.5)+vR(-.2,.9),Math.sin(a)*vR(.5,2.5),(life||1)*vR(.7,1.3),size*vR(.7,1.3),{norm:1,grow:1,pop:1,drag:2.2,op:.8})}}
 function vChips(x,y,z,col,n,spd,size){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=spd*vR(.3,1);rbxAdd('drop',col,x,y+.2,z,Math.cos(a)*v,vR(1,spd*1.1),Math.sin(a)*v,vR(.5,1.1),size*vR(.5,1.4),{g:14,norm:1,floor:1,peak:.05})}}
 function vStreaks(x,y,z,col,n,spd,size){for(let i=0;i<n;i++){const u=Math.random(),a=Math.random()*6.283,r=Math.sqrt(1-u*u),v=spd*vR(.4,1);rbxAdd('glow',i%3?col:0xffffff,x,y,z,r*Math.cos(a)*v,u*v+1,r*Math.sin(a)*v,vR(.25,.6),size,{g:12,drag:1,str:.3,floor:1,peak:.08})}}
-function vFlame(x,y,z,size,life,col){rbxAdd('fire',col||0xff8a1a,x,y,z,vR(-.4,.4),vR(1,2.4),vR(-.4,.4),life||.55,size,{drag:1,peak:.3});if(Math.random()<.35)rbxAdd('fire',0xffd23a,x,y,z,0,vR(.8,1.6),0,(life||.55)*.7,size*.55,{peak:.3})}
+function vFlame(x,y,z,size,life,col,emberCol){
+ // Efeito-base da Nova Vulcânica. As cores são parâmetros para reutilizar o MESMO
+ // comportamento de chama (subida, variação e segunda língua de fogo) em outras skills.
+ const L=life||.55,main=col==null?0xff8a1a:col,ember=emberCol==null?0xffd23a:emberCol;
+ rbxAdd('fire',main,x,y,z,vR(-.4,.4),vR(1,2.4),vR(-.4,.4),L,size,{drag:1,peak:.3});
+ if(Math.random()<.35)rbxAdd('fire',ember,x,y,z,0,vR(.8,1.6),0,L*.7,size*.55,{peak:.3});
+}
 function vStain(x,z,size,col,life,kind){rbxDecal(x,rbxGround(x,groundH(x,z),z),z,size,col,life||6,.75,.2,kind||'splat')}
 function vGroundWave(x,y,z,r,col,n){for(let i=0;i<n;i++){const a=i/n*6.283+vR(-.15,.15),v=r*vR(1.6,2.4);rbxAdd('smoke',col,x+Math.cos(a)*.6,y+.25,z+Math.sin(a)*.6,Math.cos(a)*v,vR(.2,1),Math.sin(a)*v,vR(.7,1.2),vR(1,2),{norm:1,grow:1,pop:1,drag:2.6,op:.75})}}
 const VAK=()=>Object.assign({},SPC.scorpion,{AC_SPD:17,AC_RANGE:30,AC_R:2.1,AC_CLOUD_T:4.5,AC_DMG:7,AC_TICKS:3});
@@ -10991,8 +10987,7 @@ SPC.kidbot=Object.assign({},AIC,{F:KIDF,KID:1,isKID:1,isFB:0,NOSND:1,NOBLOOD:1,H
  STP_CD:[5,8],STP_TELE:1.05,STP_SLAM:.14,STP_REC:1,STP_DMG:1.5,SH_DMG:1.1,SH_R:14,SH_SPD:12,ST_DIRECT:6.5});
 
 /* Zumbi de 4 BRAÇOS: só na wave defense (depois da wave 7) e pelo menu Spawn do baseplate. Herda do zumbi comum; mais rápido, mais forte, sem dash/pulo/pisão, golpeia com 2–4 braços e arremessa pedras (plano 7).
-   ARM_DMG = fração do DMG por braço · ROCK_* = pedras (N, intervalo entre elas, velocidade, gravidade, dano ×DMG, raio) · SPW_* = tempos do nascimento (s) e raio da onda de choque do grito. */
-SPC.zombie4=Object.assign({},SPC.zombie,{F:Z4F,Z4:true,HP:260,DMG:12,SPEED:4.3,WALK:1.3,SIGHT:28,LOST_T:10,BODY_R:.8,ATK_RANGE:2.2,ATK_CD:.8,ATK_SPEED:1.4,CLOSE:1.6,TELE:.38,COMBO_P:.45,COMBO_TELE:.5,HB_Y:2.6,
+   ARM_DMG = fração do DMG por braço · ROCK_* = pedras (N, intervalo entre elas, velocidade, gravidade, dano ×DMG, raio) · SPW_* = tempos do nascimento (s) e raio da onda de choque do grito. */SPC.zombie4=Object.assign({},SPC.zombie,{F:Z4F,Z4:true,HP:260,DMG:12,SPEED:4.3,WALK:1.3,SIGHT:28,LOST_T:10,BODY_R:.8,ATK_RANGE:2.2,ATK_CD:.8,ATK_SPEED:1.4,CLOSE:1.6,TELE:.38,COMBO_P:.45,COMBO_TELE:.5,HB_Y:2.6,
  CHASE_ANIM:4.3/(Z4F?Z4F.walkV0:.75),WALK_ANIM:1.3/(Z4F?Z4F.walkV0:.75),MSG:'Um zumbi de quatro braços te matou!',MAX:1,LG_P:0,JP_P:0,ST_P:0,
  ARM_DMG:.72,ARM_GAP:.08,
  ROCK_MIN:4.5,ROCK_MAX:22,ROCK_CD:[5,8.5],ROCK_N:2,ROCK_GAP:.22,ROCK_SPD:18,ROCK_G:20,ROCK_DMG:1.15,ROCK_R:.36,
@@ -11564,7 +11559,7 @@ function arrowStep(dt){
 /* ═════ STAR PLATINUM (stand da Flecha · só Baseplate) ═════
    Modelo: models/star_platinum-data.js (malha em T; os braços ganham ossos aqui).
    Botão #bStand / tecla 5 = manifestar. Manifestado: LMB, M1 e M2 são socos do stand. */
-const STD={owned:false,on:false,world:null,g:null,bones:null,mat:null,loading:false,a:0,p:null,hold:0,side:0,cd:0,btn:null,
+const STD={owned:false,on:false,world:null,g:null,bones:null,mat:null,loading:false,a:0,p:null,hold:0,recover:0,side:0,cd:0,btn:null,
  ATK:{lmb:{dmg:25,force:4,dur:.45,hit:.18},m1:{dmg:18,force:3,dur:.3,hit:.11},m2:{dmg:55,force:8,dur:1.07,hit:.29}},atk:null};
 const standAllowed=()=>PLATE&&!LOBBY&&!CAMB;
 const STD_COLS=[0xb45cff,0x7a4cff,0x4cc9ff,0xffffff];
@@ -11664,33 +11659,49 @@ function standHitCone(range,cos,dir,dmg,force,push,onHit){
  androidSpheres((x,y,z,R,key,hurt)=>{if(done.has(key)||!test(x,y,z,R))return;done.add(key);n++;hurt(dmg*mul,force,P.p.x,P.p.z,false);kbPush(key,push);if(onHit)onHit(x,y,z)});
  return n;
 }
+/* Star Platinum usa a função REAL de chama da Nova Vulcânica.
+   Só a paleta muda: laranja -> violeta e amarelo -> lilás. */
+function standNovaFlame(x,y,z,size,life){
+ vFlame(x,y,z,size,life,0x8730e8,0xe2b5ff);
+}
+function standNovaEmber(x,y,z,vx,vy,vz,size){
+ rbxAdd('glow',0xd6a3ff,x,y,z,vx,vy,vz,.25+Math.random()*.35,size||.1,{g:12,drag:1,str:.3,floor:1,peak:.08});
+}
 function standBurst(x,y,z,s){
  rbxHit({x,y,z},{core:0xffffff,ring:0x9a4dff},{n:Math.round(9*s),sp:5.5*s,size:.3*s,flash:1.5*s,ring:2.2*s,fin:s>1});
- for(let i=0;i<Math.round(7*s);i++)hmFire('sp',x+R4()*.35*s,y-.35+R4()*.3*s,z+R4()*.35*s,(.5+Math.random()*.6)*s,.3+Math.random()*.25,i%2===0);
- for(let i=0;i<Math.round(8*s);i++)hmEmber('sp',x,y,z,R4()*5*s,Math.random()*4*s,R4()*5*s,.09);
+ for(let i=0;i<Math.round(7*s);i++)standNovaFlame(x+R4()*.35*s,y-.35+R4()*.3*s,z+R4()*.35*s,(.5+Math.random()*.6)*s,.3+Math.random()*.25);
+ for(let i=0;i<Math.round(8*s);i++)standNovaEmber(x,y,z,R4()*5*s,Math.random()*4*s,R4()*5*s,.09);
+ if(s>=1)rbxAdd('smoke',0x24152f,x,y+.35*s,z,0,.8,0,.65,.55*s,{norm:1,grow:1,drag:1,op:.55});
  for(let i=0;i<Math.round(4*s);i++)hmBolt({x,y,z},{x:x+R4()*2*s,y:y+R4()*2*s,z:z+R4()*2*s},{w:.028*s,life:.16,jag:.22*s,col:'sp'});
+}
+function standBarrageFinish(){
+ if(!STD.barr)return false;
+ // Limpa a skill de forma atômica: nenhum estado de ataque pode sobreviver ao Barrage.
+ STD.barr=null;STD.atk=null;STD.hold=0;STD.recover=.55;STD.barrPoseReset=true;
+ return true;
 }
 function standBarrage(){
  if(state!=='play'||!standOn()||!standHasBarr()||STD.barr||STD.bcd>0||P.hp<=0||COIL.on||CN.mount||HM.act)return false;
- const d=hmAim();STD.atk=null;STD.bcd=STB.cd;breaking=false;punchT=0;
- standSound('barr');STD.barr={t:0,acc:0,n:0,dx:d.x,dz:d.z};standBurst(P.p.x+d.x,P.p.y+1,P.p.z+d.z,.8);return true;
+ const d=hmAim();STD.atk=null;STD.recover=0;STD.bcd=STB.cd;breaking=false;punchT=0;
+ standSound('barr');STD.recover=0;STD.hold=0;STD.barrPoseReset=false;STD.barr={t:0,acc:0,n:0,dx:d.x,dz:d.z};standBurst(P.p.x+d.x,P.p.y+1,P.p.z+d.z,.8);return true;
 }
 function standBarrTick(dt){
- const a=STD.barr,C=STB,d=hmAim();a.t+=dt;a.acc+=dt;a.dx=d.x;a.dz=d.z;
+ const a=STD.barr,C=STB;if(!a)return;
+ const d=hmAim();a.t+=dt;a.acc+=dt;a.dx=d.x;a.dz=d.z;
  for(const s of['r','l']){const h=stdHand(HMARM.a,s,1);
-  if(Math.random()<dt*34)hmFire('sp',h.x,h.y-.12,h.z,.3+Math.random()*.3,.2+Math.random()*.15,Math.random()<.6);
+  if(Math.random()<dt*34)standNovaFlame(h.x,h.y-.12,h.z,.3+Math.random()*.3,.2+Math.random()*.15);
   if(Math.random()<dt*14)hmBolt(h,{x:h.x+R4()*.5,y:h.y+R4()*.5,z:h.z+R4()*.5},{w:.025,life:.08,jag:.15,col:'sp'})}
  while(a.acc>=C.tick){a.acc-=C.tick;a.n++;
   const h=stdHand(HMARM.b,a.n&1?'r':'l',1),rx=-a.dz,rz=a.dx,L=.8+Math.random(),sx=R4()*.6,ex=h.x+a.dx*L+rx*sx,ey=h.y+R4()*.5,ez=h.z+a.dz*L+rz*sx,life=.16;
   rbxAdd('glow',0xffffff,h.x,h.y,h.z,(ex-h.x)/life,(ey-h.y)/life,(ez-h.z)/life,life,.75,{map:hmFistTex(true),peak:.25,drag:2.5});
-  for(let i=1;i<=3;i++){const u=i/3.4;hmFire('sp',h.x+(ex-h.x)*u,h.y+(ey-h.y)*u-.2,h.z+(ez-h.z)*u,.3+u*.45,.16+Math.random()*.1,true)}
-  hmBolt(h,{x:ex,y:ey,z:ez},{w:.022,life:.09,jag:.2,col:'sp'});hmEmber('sp',ex,ey,ez,a.dx*5+R4()*3,Math.random()*3,a.dz*5+R4()*3,.1);
+  for(let i=1;i<=3;i++){const u=i/3.4;standNovaFlame(h.x+(ex-h.x)*u,h.y+(ey-h.y)*u-.2,h.z+(ez-h.z)*u,.3+u*.45,.16+Math.random()*.1)}
+  hmBolt(h,{x:ex,y:ey,z:ez},{w:.022,life:.09,jag:.2,col:'sp'});standNovaEmber(ex,ey,ez,a.dx*5+R4()*3,Math.random()*3,a.dz*5+R4()*3,.1);
   hmStreaks(5,h.x,h.y,h.z,a.dx*14,0,a.dz*14,.45,true);rbxAdd('ring',0xb27cff,ex,ey,ez,0,0,0,.14,.9,{ring:1,op:.8});
   if(standHitCone(C.range,.5,{x:a.dx,z:a.dz},C.dmg,.9,.22,(x,y,z)=>standBurst(x,y,z,.5))&&a.n%4===0)CMB.hitStop=Math.max(CMB.hitStop,.025);
   addTrauma(.035)}
- if(a.t>=C.dur){const x=P.p.x+a.dx*2.2,y=P.p.y+1.15,z=P.p.z+a.dz*2.2;
+ if(a.t>=C.dur&&!a.finished){a.finished=true;const x=P.p.x+a.dx*2.2,y=P.p.y+1.15,z=P.p.z+a.dz*2.2;
   standBurst(x,y,z,1.9);shkRing(x,rbxGround(x,y,z)+.1,z,4.5,.45,null);addTrauma(.4);hmImpact();
-  standHitCone(C.range+1,.4,{x:a.dx,z:a.dz},C.fin,9,2.8);STD.barr=null;STD.hold=.3}
+  standHitCone(C.range+1,.4,{x:a.dx,z:a.dz},C.fin,9,2.8);standBarrageFinish()}
 }
 addEventListener('keydown',e=>{if(e.code==='KeyG'&&!e.repeat)standBarrage()});
 /* botão BARRAGE do stand (movível pelo editor de HUD) */
@@ -11699,9 +11710,16 @@ setInterval(()=>{
  let b=STD.bbtn;
  if(!show){if(b)b.style.display='none';return}
  if(!b||!b.isConnected){const m2=document.getElementById('bM2');if(!m2)return;
-  b=STD.bbtn=document.createElement('button');b.id='bStBarr';b.type='button';b.innerHTML='<span class="cmb-k">BARRAGE</span><span class="gn-sub">⭐</span>';b.style.setProperty('--ec','#9a4dff');b.style.position='fixed';
+  // Copia o botão de combate completo (estrutura, classes e estados visuais), não só o CSS.
+  b=STD.bbtn=m2.cloneNode(true);b.id='bStBarr';b.type='button';
+  b.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  b.classList.remove('alt','blocking','on','cooldown','active','pressed','cd');
+  const label=b.querySelector('.cmb-k');if(label)label.textContent='BARRAGE';else b.textContent='BARRAGE';
+  b.setAttribute('aria-label','Barrage do Star Platinum (G)');
   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();standBarrage()});b.addEventListener('contextmenu',e=>e.preventDefault());document.body.appendChild(b)}
- b.style.display='flex';b.lastChild.textContent=STD.bcd>0?Math.ceil(STD.bcd)+'s':'⭐';
+ b.style.display='flex';
+ const status=b.querySelector('.gn-sub')||b.querySelector('.cmb-v');if(status)status.textContent=STD.bcd>0?Math.ceil(STD.bcd)+'s':'⭐';
+ b.classList.toggle('cd',STD.bcd>0);
  if(b.dataset.owmMoved!=='1'){const j=document.getElementById('joy'),r=j&&j.getBoundingClientRect(),ok=r&&r.width>8,s=b.offsetWidth||64;
   b.style.left=Math.round(ok?r.left:24)+'px';b.style.top=Math.round(Math.max(6,(ok?r.top:innerHeight-190)-(s+10)*(hamonRace()?3:1)))+'px';b.style.right=b.style.bottom='auto'}
 },150);
@@ -11729,7 +11747,7 @@ function standStep(dt){
  if(STD.owned&&STD.world!==cur){STD.owned=STD.on=false;STD.atk=null}
  if(STD.cd>0)STD.cd-=dt;
  if(STD.bcd>0)STD.bcd-=dt;
- if(STD.barr&&(!standOn()||P.hp<=0||COIL.on)){STD.barr=null;if(STD_BUF.cur==='barr'&&STD_BUF.src)try{STD_BUF.src.stop()}catch(e){}}
+ if(STD.barr&&(!standOn()||P.hp<=0||COIL.on)){standBarrageFinish();if(STD_BUF.cur==='barr'&&STD_BUF.src)try{STD_BUF.src.stop()}catch(e){}}
  standAura(dt);
  const g=STD.g;if(!g)return;
  const on=standOn()&&P.hp>0;
@@ -11755,12 +11773,14 @@ function standStep(dt){
  g.rotation.x=front?.12:.05;
  STD.mat.opacity=.92*STD.a;g.scale.setScalar(.8+.2*STD.a);
  /* pose: idle do personagem; no M2 o uppercut; no LMB/M1 o mesmo golpe do humano */
- const B=STD.atk,k=1-Math.exp(-dt*(B?45:30));STD.it=(STD.it||0)+dt;
+ const B=STD.atk,recover=STD.recover>0,k=1-Math.exp(-dt*(B?45:recover?24:30));if(recover)STD.recover=Math.max(0,STD.recover-dt);STD.it=(STD.it||0)+dt;
  let pose=null;
  if(B)pose=B.kind==='m2'?OWM.moves&&OWM.moves.pose('uppercut',B.t):anim.punchPose&&anim.punchPose(B.kind,B.t);
  if(Q)pose=standBarrPose(Q.t,STD.it);
  if(!pose)pose=anim.idlePose&&anim.idlePose(STD.it);
- if(pose)standPose(pose,Q?.9:k);
+ // Mesmo sem idlePose disponível, reseta todos os ossos para a pose neutra após o Barrage.
+ if(!pose&&(recover||STD.barrPoseReset))pose={q:{},hip:0};
+ if(pose){standPose(pose,Q?.9:k);if(!Q&&STD.barrPoseReset&&STD.recover<=0)STD.barrPoseReset=false}
  if(Q){g.updateMatrixWorld(true);standBarrTick(dt)}
 }
 /* botão STAND: mesmo visual do M2, móvel pelo editor de HUD */
@@ -11966,8 +11986,7 @@ addEventListener('keydown',e=>{if(mdOpen&&e.code==='Escape'){e.preventDefault();
 
 {const b=$('#bSpawn');if(b){b.addEventListener('touchstart',e=>{openSpawnMenu();e.preventDefault()},{passive:false});b.addEventListener('click',openSpawnMenu)}}
 /* ---------- LOCK-ON em inimigos (botão "LOCK" no toque · T no teclado · R troca de alvo) ----------
-   Travado: a câmera gira sozinha pra manter o alvo no centro (yaw e pitch suaves), o movimento fica relativo ao alvo (dá pra circular em volta),
-   o soco já sai na direção dele e um marcador vermelho aparece sobre ele. Solta ao tocar de novo, quando o alvo morre/some ou passa de LK.BREAK metros.
+   Travado: a câmera gira sozinha pra manter o alvo no centro (yaw e pitch suaves), o movimento fica relativo ao alvo (dá pra circular em volta),   o soco já sai na direção dele e um marcador vermelho aparece sobre ele. Solta ao tocar de novo, quando o alvo morre/some ou passa de LK.BREAK metros.
    Com o lock ativo, arrastar a tela (ou mover o mouse rápido) pro lado troca para o inimigo vizinho naquela direção. */
 const lkYaw=s=>Math.atan2(-(s.x-P.p.x),-(s.z-P.p.z));
 const lkWrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
@@ -12966,8 +12985,7 @@ function eatGore(x,y,z,n){
   rbxAdd('glow',0xb01818,x+R4()*.2,y+R4()*.3,z+R4()*.2,R4(),Math.random(),R4(),.3,.4,{g:2})}
 }
 function eatDrain(v,n){   // dano da mordida: direto (sem armadura, sem recompensa pro jogador)
- v.hp=Math.max(0,v.hp-n);v.flash=.18;v.hb.visible=true;const r=v.hp/(v.mhp||v.k.HP);v.fill.scale.x=Math.max(.001,r);v.fill.position.x=-(1-r)*.5;
- if(v.hp<=0){if(v.k.Z4)z4Cancel(v);v.st='dead';v.dead=0;v.tok=false;v.air=0;v.tel=0;v.ph='';scUnmark(v);v.inst.play(v.k.DEATH_CLIP||'idle',.1,!!v.k.DEATH_CLIP)}else eatRoll(v);
+ v.hp=Math.max(0,v.hp-n);v.flash=.18;v.hb.visible=true;const r=v.hp/(v.mhp||v.k.HP);v.fill.scale.x=Math.max(.001,r);v.fill.position.x=-(1-r)*.5; if(v.hp<=0){if(v.k.Z4)z4Cancel(v);v.st='dead';v.dead=0;v.tok=false;v.air=0;v.tel=0;v.ph='';scUnmark(v);v.inst.play(v.k.DEATH_CLIP||'idle',.1,!!v.k.DEATH_CLIP)}else eatRoll(v);
 }
 function eatUpdate(s,dt){
  const K=s.k,I=s.inst,v=s.vic,g=I.group,alive=v&&!v.rm&&v.st!=='dead';let spd=1,lean=0,roll=0;
@@ -13966,8 +13984,7 @@ function lzArc(ax,ay,az,bx,by,bz,col,jit,r,branch){
  if(LZ.arcs.length>48)return;
  if(!branch&&Math.random()<.45){const mx=(ax+bx)/2,my=(ay+by)/2,mz=(az+bz)/2,q=()=>(Math.random()-.5)*jit*3;lzArc(mx,my,mz,mx+q(),my+q(),mz+q(),col,jit*.6,(r||.05)*.55,true)}   // raio em zigue-zague, some em ~80 ms
  lzTex();let px=ax,py=ay,pz=az;const g=new THREE.Group(),mat=lzMat(col,1,null),geo=LZ.arcGeo||(LZ.arcGeo=new THREE.CylinderGeometry(1,1,1,5,1,true));
- for(let i=1;i<=6;i++){const k=i/6,j=i<6?jit:0,x=ax+(bx-ax)*k+(Math.random()-.5)*j,y=ay+(by-ay)*k+(Math.random()-.5)*j,z=az+(bz-az)*k+(Math.random()-.5)*j,m=new THREE.Mesh(geo,mat);lzSeg(m,px,py,pz,x,y,z,r||.05);g.add(m);px=x;py=y;pz=z}
- scene.add(g);LZ.arcs.push({g,mat,t:performance.now()+80});
+ for(let i=1;i<=6;i++){const k=i/6,j=i<6?jit:0,x=ax+(bx-ax)*k+(Math.random()-.5)*j,y=ay+(by-ay)*k+(Math.random()-.5)*j,z=az+(bz-az)*k+(Math.random()-.5)*j,m=new THREE.Mesh(geo,mat);lzSeg(m,px,py,pz,x,y,z,r||.05);g.add(m);px=x;py=y;pz=z} scene.add(g);LZ.arcs.push({g,mat,t:performance.now()+80});
 }
 {const loop=()=>{requestAnimationFrame(loop);try{
  for(let i=LZ.fx.length-1;i>=0;i--)if(!LZ.fx[i]())LZ.fx.splice(i,1);
@@ -14966,8 +14983,7 @@ OWM.makeDisablerCannon=function(){
  const muzzle=new THREE.Object3D();muzzle.position.set(P0.muzzle[0],P0.muzzle[1],P0.muzzle[2]);root.add(muzzle);
  root.userData.muzzle=muzzle;root.userData.mats=mats;
  return root;
-};
-/* ---- CANHÕES DAS COSTAS: skill "Parasite Disabler" (backcan) + habilidade "Disabler" ----
+};/* ---- CANHÕES DAS COSTAS: skill "Parasite Disabler" (backcan) + habilidade "Disabler" ----
    backcan: dois canhões (modelo Parasite disabler cannon) nas costas do Android. Disabler (botão acima do laser / tecla I): os dois sobem pros ombros, atiram em até 2 inimigos
    (o alvo travado primeiro, depois os mais próximos da mira), dão dano + STUN e deixam faíscas de eletricidade no inimigo enquanto durar. Números em OWM.ANDROID.energy.disabler. */
 const DSB={cd:0,on:false,ph:'',t:0,n:0,nt:0,fire:0,shots:[],stuns:[],tg:[],btn:null,sub:null,key:'',pkey:'',v1:new THREE.Vector3(),v2:new THREE.Vector3(),aim:new THREE.Vector3(0,0,-1),Mb:{r:new THREE.Vector3(),l:new THREE.Vector3()}};
@@ -15966,8 +15982,7 @@ function hmPress(k){
   if(hmMl()<HMM.REQ[k]){toast('Requer maestria Hamon '+HMM.REQ[k]+' (atual: '+hmMl()+')');return false}
   if(HM.en<C.cost){toast('Energia solar insuficiente: respire ('+C.cost+'%)');return false}
   HM.en-=C.cost;HM.cd[k]=C.cd;hmXp(4);HM.hold=false;HM.breathing=false;breaking=false;punchT=0;
-  const d=hmAim();HM.act={k,t:0,acc:0,n:0,dx:d.x,dz:d.z,ph:0,dash:false};
-  if(k==='stomp'){P.vel.y=6.8;P.og=false}
+  const d=hmAim();HM.act={k,t:0,acc:0,n:0,dx:d.x,dz:d.z,ph:0,dash:false};  if(k==='stomp'){P.vel.y=6.8;P.og=false}
   scSwingReact();if(k==='tor')hmVoz('hmtor');if(k==='sun')hmVoz('hmsun');if(k==='scar')hmVoz('hmsc');if(k==='barr')hmVoz('hmba');
   hmBurst(P.p.x,P.p.y+1,P.p.z,.8,k==='stomp'?'hm':'tk');
   try{sfxSynth('shot',P.p.x,P.p.z,.7)}catch(e){}
@@ -16477,7 +16492,7 @@ addEventListener('keydown',e=>{if(fmsOn&&e.code==='Escape'){e.preventDefault();e
 #stdp svg{display:block;width:100%}#stdp .radar{width:150px;flex:none}#stdp .tree{width:45%;flex:none}#stdp .info{flex:1}#stdp p{margin:0 0 6px}#stdp .chips span{display:inline-block;margin:0 4px 4px 0;padding:1px 7px;border-radius:6px;background:#ffffff14}
 #stdp footer{display:flex;gap:8px;justify-content:flex-end}#stdp button{height:34px;padding:0 16px;border-radius:8px;border:1px solid #8f6bff;background:#2c2050;color:inherit;font:700 14px Rajdhani,system-ui,sans-serif}#stdp button.go{background:#7b3cff}#stdp button:disabled{opacity:.45}
 @media (max-width:520px){#stdp .cols{flex-wrap:wrap;justify-content:center}#stdp .tree,#stdp .info{width:100%;flex:none}}
-#bStBarr{position:fixed;box-sizing:border-box;z-index:10;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;margin:0;width:64px;height:64px;border-radius:50%;flex-direction:column;align-items:center;justify-content:center;background:#2a1458e6;border:2px solid #9a4dff;color:#fff;font:700 11px Rajdhani,system-ui,sans-serif}`;
+#bStBarr{position:fixed;z-index:10;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;margin:0}#bStBarr>*{pointer-events:none}`;
  document.head.appendChild(c)})();
 const STDP=document.createElement('div');STDP.id='stdp';STDP.className='hidden';document.body.appendChild(STDP);
 let stdShot='';
@@ -16770,7 +16785,10 @@ function farTick(dt){
   s.fpT=(s.fpT||0)-dt;
   if(s.fpT<=0){s.fpT=.07;
    for(const k of FARP.FIRE){const b=s.inst.B[k];if(!b)continue;b.getWorldPosition(_fpA);
-    flameAdd({pal:'tk',ax:_fpA.x,ay:_fpA.y,az:_fpA.z},vR(-.5,.5),vR(-.3,.3),vR(-.5,.5),vR(.9,1.6),vR(.35,.55),Math.random()<.6)}}
+    // Mesma chama da Nova Vulcânica do Escorpião, sem a paleta de queimadura do laser.
+    vFlame(_fpA.x+R4()*.08,_fpA.y,_fpA.z+R4()*.08,vR(.9,1.6),vR(.35,.55));
+    if(Math.random()<.22)vStreaks(_fpA.x,_fpA.y,_fpA.z,0xffb030,2,2.4,.12);
+   }}
   const d=Math.hypot(P.p.x-s.x,P.p.z-s.z);
   s.fdT=(s.fdT||0)-dt;
   if(s.fdT<=0&&!FQ.on){s.fdT=.8;if(d<s.k.BODY_R+2.5){hurt(FARP.FIRE_DMG,true,'O Farben Tire em chamas te queimou!');burnApplyX('p',P,{x:s.x,z:s.z},'tk')}}
