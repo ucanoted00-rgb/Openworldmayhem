@@ -6,8 +6,24 @@
    - Cada jogador vê o personagem que o outro criou (OWM.skin.colors) animado com a pose real do esqueleto (OWM.anim.getPose / makeRemote). */
 (() => {
   'use strict';
-  const OWM = window.OWM;
-  if (!OWM || !OWM.gameBridge) { console.error('[OWM] Multiplayer: dependências ausentes.'); return; }
+  const BOOT_STARTED = Date.now();
+  const BOOT_TIMEOUT_MS = 20000;
+  let booted = false;
+  function waitForGameBridge() {
+    const api = window.OWM;
+    if (api && api.gameBridge) {
+      if (booted) return;
+      booted = true;
+      init(api);
+      return;
+    }
+    if (Date.now() - BOOT_STARTED < BOOT_TIMEOUT_MS) {
+      setTimeout(waitForGameBridge, 50);
+      return;
+    }
+    console.error('[OWM] Multiplayer: OWM.gameBridge não ficou disponível após 20 segundos. Verifique se game.js terminou de inicializar.');
+  }
+  function init(OWM) {
   const bridge = OWM.gameBridge;
   const MAX_PLAYERS = 8, SNAPSHOT_MAX = 4 * 1024 * 1024, CHUNK = 12000, TICK_MS = 100, VERSION = 2;
   const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', PREFIX = 'owm-', POSE_LEN = 33;
@@ -424,4 +440,6 @@
     onChange(fn) { if (typeof fn === 'function') { listeners.add(fn); return () => listeners.delete(fn); } return () => {}; },
     displayName, setName, hostWorld, share, copyInvite, join, leave, localEdit, toggleBuddy, tick
   };
+  }
+  waitForGameBridge();
 })();
